@@ -1735,6 +1735,7 @@
                 <span>I agree to receive text messages from Pioneer Driving School about scheduling, appointment reminders, and lesson updates. Message and data rates may apply. Reply STOP to opt out.</span>
               </label>
               <button class="button button--callback" type="submit">Get My Free Callback</button>
+              <p id="callback-status" role="status" aria-live="polite" hidden></p>
             </form>
           </article>
         </div>
@@ -1762,5 +1763,6 @@
     updateHeaderState();
     window.addEventListener("scroll", updateHeaderState, { passive: true });
   </script>
+  <script src="/callback.js" defer></script>
 </body>
 </html>
