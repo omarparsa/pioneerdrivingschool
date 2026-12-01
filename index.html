@@ -1524,6 +1524,16 @@
         <span class="eyebrow">Pricing</span>
         <h2>Simple packages for the time you need.</h2>
         <p>Choose a full training package, add extra practice, or schedule targeted help before the skills test.</p>
+        <aside id="package-promotion" hidden style="margin: 24px 0; padding: 24px; border: 2px solid #f4c928; border-radius: 16px; background: #fff8db; color: #173d49;">
+          <h3>Save 10% on all behind-the-wheel packages</h3>
+          <p>Mention <strong>PIONEER10</strong> when booking by phone at <a href="tel:+18589105724">(858) 910-5724</a>. Offer ends December 31, 2026.</p>
+        </aside>
+        <script>
+          // End the offer at midnight in San Diego after December 31.
+          if (Date.now() < Date.parse("2027-01-01T00:00:00-08:00")) {
+            document.getElementById("package-promotion").hidden = false;
+          }
+        </script>
       </div>
       <div class="price-grid">
         <article class="price-card">
