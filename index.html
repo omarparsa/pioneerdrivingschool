@@ -185,6 +185,29 @@
       font-weight: 700;
     }
 
+    .promotion-banner {
+      background: #f9d32b;
+      color: #173d49;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .promotion-banner__inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+    }
+
+    .promotion-banner strong { font-size: 18px; }
+    .promotion-banner a { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+    .promotion-banner[hidden] { display: none; }
+
     .site-header {
       position: sticky;
       top: 0;
@@ -1327,6 +1350,18 @@
   </style>
 </head>
 <body>
+  <aside class="promotion-banner" id="promotion-banner" aria-label="Limited-time driving lesson offer" hidden>
+    <div class="promotion-banner__inner">
+      <strong>Save 10% on all behind-the-wheel packages</strong>
+      <span>Mention <b>PIONEER10</b> by phone · Ends Dec 31, 2026</span>
+      <a href="tel:+18589105724">Call to claim: (858) 910-5724</a>
+    </div>
+  </aside>
+  <script>
+    if (Date.now() < Date.parse("2027-01-01T00:00:00-08:00")) {
+      document.getElementById("promotion-banner").hidden = false;
+    }
+  </script>
   <div class="topbar">
     <div class="topbar__inner" aria-label="Contact information">
       <span>San Diego behind-the-wheel driving lessons</span>
