@@ -32,6 +32,9 @@ form.addEventListener("submit", async event => {
   result.textContent = "Saving your request…";
   try {
     const record = {terms:byId("terms").innerText, package:form.elements.package.value};
+    for (const key of ["name","email","phone","city","availability"]) {
+      record[key] = form.elements.namedItem(key).value.trim();
+    }
     for (const field of form.querySelectorAll("input[id]:not([name]):enabled, select[id]:enabled, textarea[id]:enabled")) {
       record[field.id] = field.type === "checkbox" ? field.checked : field.value.trim();
     }

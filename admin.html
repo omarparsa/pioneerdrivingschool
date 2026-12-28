@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Student records | Pioneer Driving School</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff7fa;color:#103f4a;font:16px/1.5 system-ui}
+header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#103f4a;color:white;padding:18px 5%;border-bottom:4px solid #ffca2e}
+main{width:min(92%,1100px);margin:5vh auto}section,form{background:white;border:1px solid #d3e5ea;border-radius:16px;padding:clamp(16px,4vw,36px)}
+form{max-width:430px;margin:12vh auto 0}h1{margin:0 0 12px;font-size:1.65rem}
+input,button{font:inherit;padding:11px 15px;border-radius:8px;border:1px solid #97b8bf;max-width:100%}
+button{background:#103f4a;color:white;cursor:pointer;font-weight:600}button:hover{background:#146657}
+form input,form button{width:100%;margin:10px 0}form button,header button{background:#ffca2e;color:#103f4a}
+#rows button{background:white;color:inherit;width:100%;text-align:left;display:grid;grid-template-columns:2fr 2fr 1fr;gap:10px;margin-top:10px;overflow-wrap:anywhere}
+#rows button:hover{background:#eefaff}small,dt{color:#42616a}dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+dd{margin:0;font-weight:600}article,dd{overflow-wrap:anywhere;white-space:pre-wrap}article{font-size:14px}
+[hidden]{display:none!important}@media(max-width:660px){dl,#rows button{grid-template-columns:1fr}}
+@media print{button,form,#list,#status{display:none!important}main{margin:0;width:100%}header,section,body{background:white;color:black;padding:0;border:none}dl{grid-template-columns:1fr 1fr}dl div{break-inside:avoid}}
+</style>
+<header><strong>Pioneer Driving School &nbsp; / &nbsp; Administration</strong><button id="logout" hidden>Sign out</button></header>
+<main>
+<form id="login"><h1>Student records</h1><label>Administrator password<input type="password" autocomplete="current-password" required id="password"></label><button>Sign in</button></form>
+<p id="status" role="status"></p>
+<section hidden id="list"><div class="bar"><h1>Enrollments</h1><input type="search" id="search" placeholder="Name or reference" aria-label="Search by student name or reference"><button id="refresh">Refresh</button></div>
+<small id="count"></small><div id="rows"></div></section>
+<section hidden id="detail"><div class="bar"><button id="back">← All enrollments</button><button id="print">Print / Save PDF</button></div>
+<h1 id="title"></h1><dl id="info"></dl><h2>Signed enrollment terms</h2><article id="terms"></article></section>
+</main>
+<script src="/admin.js"></script>
+</html>

@@ -28,6 +28,9 @@ export default async function enroll(request) {
       typeof value !== "string" || value.length > 600 || (!value.trim() && key !== "notes")) return invalid();
     record[key] = value;
   }
+  for (const key of ["name","email","phone","city","availability"]) {
+    if (typeof data[key] === "string") record[key] = data[key].slice(0,600);
+  }
   const page = await readFile("enrollment.html","utf8");
   record.terms = page.split('<article id="terms">')[1].split("</article>")[0].trim();
   const reference = crypto.randomUUID();
