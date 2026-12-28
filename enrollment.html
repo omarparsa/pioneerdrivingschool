@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Enrollment | Pioneer Driving School San Diego</title>
+  <meta name="description" content="Choose a San Diego driving lesson package and request enrollment with Pioneer Driving School.">
+  <link rel="canonical" href="https://pioneerdrivingschools.com/enrollment.html">
+  <style>
+    :root {
+      --ink: #16313d;
+      --muted: #536c73;
+      --line: #cfe9ef;
+      --cream: #fff1b8;
+      --sky: #00a7df;
+      --pine: #103f4a;
+      --leaf: #00a879;
+      --gold: #ffca2e;
+      --coral: #ff5a3d;
+      --white: #ffffff;
+      --soft: #effbff;
+      --shadow: 0 22px 55px rgba(0, 118, 160, .18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      background: var(--white);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--pine), #067590);
+      color: var(--white);
+      font-size: .92rem;
+    }
+
+    .topbar__inner,
+    .nav,
+    .section,
+    .footer__inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar__inner,
+    .footer__inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .topbar__inner {
+      padding: 10px 0;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      transition: box-shadow .2s ease, background .2s ease;
+    }
+
+    .nav {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 10px 0;
+      transition: min-height .2s ease, padding .2s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 230px;
+    }
+
+    .brand img {
+      width: 70px;
+      transition: width .2s ease;
+    }
+
+    .brand span {
+      display: block;
+      font-weight: 900;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .brand small {
+      color: var(--muted);
+      display: block;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--pine);
+      font-weight: 800;
+      font-size: .9rem;
+      text-transform: uppercase;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 13px 22px;
+      border-radius: 6px;
+      border: 2px solid var(--sky);
+      background: linear-gradient(135deg, var(--sky), var(--leaf));
+      color: var(--white);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      box-shadow: 0 14px 28px rgba(0, 167, 223, .26);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button--book {
+      border-color: #5a97c4;
+      background: linear-gradient(135deg, #5a97c4, var(--sky));
+      color: var(--white);
+      box-shadow: 0 16px 30px rgba(90, 151, 196, .34);
+    }
+
+    .button--call {
+      color: var(--pine);
+      background: linear-gradient(135deg, var(--cream), var(--gold));
+      border-color: var(--gold);
+      box-shadow: 0 14px 28px rgba(255, 202, 46, .28);
+    }
+
+    .button--callback {
+      color: var(--pine);
+      background: linear-gradient(135deg, var(--gold), #f5b942);
+      border-color: var(--gold);
+      box-shadow: 0 14px 28px rgba(255, 202, 46, .28);
+    }
+
+    .nav__links .button--book {
+      min-height: 40px;
+      padding: 9px 22px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .nav__links .button--callback,
+    .nav__links .button--call {
+      min-height: 40px;
+      padding: 9px 22px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .nav__links .button--call {
+      display: none;
+    }
+
+    .site-header.is-collapsed {
+      background: rgba(255, 255, 255, .98);
+      box-shadow: 0 10px 28px rgba(32, 53, 59, .1);
+    }
+
+    .site-header.is-collapsed .nav {
+      min-height: 62px;
+      padding: 6px 0;
+    }
+
+    .site-header.is-collapsed .brand img {
+      width: 52px;
+    }
+
+    .site-header.is-collapsed .brand {
+      min-width: 198px;
+    }
+
+    .site-header.is-collapsed .nav__links {
+      gap: 18px;
+      font-size: .82rem;
+    }
+
+    .site-header.is-collapsed .nav__links .button {
+      min-height: 36px;
+      padding-top: 7px;
+      padding-bottom: 7px;
+    }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(16, 63, 74, .94), rgba(0, 112, 142, .82)),
+        url("image-83.png") center / cover no-repeat;
+      color: var(--white);
+    }
+
+    .section {
+      padding: 86px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--pine);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .78rem;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 18px 0 20px;
+      font-size: 4rem;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: rgba(255, 255, 255, .86);
+      font-size: 1.15rem;
+    }
+
+    .section__intro {
+      max-width: 740px;
+      margin-bottom: 36px;
+    }
+
+    .section__intro h2 {
+      margin-bottom: 14px;
+      font-size: 2.5rem;
+      line-height: 1.08;
+    }
+
+    .section__intro p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .area-card,
+    .note-card {
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--sky);
+      border-radius: 8px;
+      background: var(--white);
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(32, 53, 59, .08);
+    }
+
+    .area-card:nth-child(2) {
+      border-top-color: var(--coral);
+    }
+
+    .area-card:nth-child(3) {
+      border-top-color: var(--gold);
+    }
+
+    .area-card p,
+    .note-card p {
+      color: var(--muted);
+    }
+
+    .city-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .city-list span {
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--pine);
+      padding: 7px 11px;
+      font-size: .9rem;
+      font-weight: 800;
+    }
+
+    .section--soft {
+      background: var(--soft);
+    }
+
+    .footer {
+      background: #172b31;
+      color: rgba(255, 255, 255, .78);
+    }
+
+    .footer__inner {
+      padding: 24px 0;
+      font-size: .92rem;
+    }
+
+    .topbar a,
+    .footer a {
+      font-weight: 700;
+    }
+
+    .mobile-sticky-cta {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav__links {
+        width: 100%;
+        gap: 14px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .nav__links .button--book {
+        margin-left: auto;
+      }
+
+      .area-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 3rem;
+      }
+    }
+
+    @media (max-width: 620px) {
+      body {
+        padding-bottom: 78px;
+      }
+
+      .topbar__inner {
+        display: grid;
+      }
+
+      .nav__links {
+        font-size: .82rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        overflow-x: visible;
+      }
+
+      .nav__links a {
+        text-align: center;
+      }
+
+      .nav__links .button {
+        grid-column: span 2;
+      }
+
+      .section {
+        width: min(100% - 24px, 1120px);
+        padding: 60px 0;
+      }
+
+      h1 {
+        font-size: 2.35rem;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .site-header.is-collapsed .nav {
+        gap: 8px;
+        min-height: auto;
+      }
+
+      .site-header.is-collapsed .brand img {
+        width: 46px;
+      }
+
+      .site-header.is-collapsed .brand {
+        min-width: 0;
+      }
+
+      .site-header.is-collapsed .nav__links {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding-bottom: 0;
+      }
+
+      .site-header.is-collapsed .nav__links a:not(.button) {
+        display: none;
+      }
+
+      .site-header.is-collapsed .nav__links .button {
+        display: inline-flex;
+        grid-column: span 1;
+        min-height: 38px;
+        padding: 8px 10px;
+        font-size: .76rem;
+      }
+
+      .site-header.is-collapsed .nav__links .button--book,
+      .site-header.is-collapsed .nav__links .button--callback,
+      .site-header.is-collapsed .nav__links .button--call {
+        margin-left: 0;
+      }
+
+      .site-header.is-collapsed .nav__links .button--callback {
+        display: none;
+      }
+
+      .site-header.is-collapsed .nav__links .button--call {
+        grid-column: 1 / -1;
+      }
+
+      .mobile-sticky-cta {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 20;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, .96);
+        border-top: 1px solid rgba(16, 63, 74, .12);
+        box-shadow: 0 -14px 30px rgba(16, 63, 74, .14);
+        backdrop-filter: blur(14px);
+      }
+
+      .mobile-sticky-cta .button {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 8px;
+        font-size: .78rem;
+      }
+    }
+    .nav__links { flex-wrap: wrap; }
+
+    main { background:var(--soft); padding-bottom:48px }
+    .intro { color:white; padding:54px max(6%, (100% - 780px)/2) 80px; background:linear-gradient(90deg,#103f4afa,#103f4acc),url(permit-students.jpg) center 42%/cover }
+    .intro b { color:var(--gold); letter-spacing:2px; font-size:12px }
+    .intro h1 { color:white; font-size:clamp(34px,5vw,58px); margin:12px 0 }
+    .intro p { color:white; max-width:580px; font-size:18px }
+    form { width:min(92%,780px); margin:-48px auto 0; background:white; border-radius:20px; padding:clamp(18px,4vw,40px); box-shadow:var(--shadow) }
+    fieldset { min-width:0; border:0; margin:0; padding:14px 0 }
+    fieldset + fieldset { margin-top:22px }
+    legend { font-size:22px; font-weight:800; color:var(--pine) }
+    .fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:16px }
+    label { font-weight:600 }
+    .fields input, select, .choice { display:flex; align-items:center; width:100%; padding:12px; border:1px solid #9cbcc5; border-radius:10px; font:inherit; color:inherit; background:white; margin-top:6px }
+    .choice { gap:10px; cursor:pointer }
+    .choice strong { margin-left:auto }
+    .choice input { accent-color:var(--pine); flex:none; width:18px; height:18px }
+    .choice:has(:checked) { background:var(--soft); border-color:var(--pine) }
+    form a { text-decoration:underline }
+    form button { width:100%; cursor:pointer }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar__inner" aria-label="Contact information">
+      <span>San Diego behind-the-wheel driving lessons</span>
+      <span><a href="tel:+18589105724">(858) 910-5724</a> | <a href="mailto:contact@pioneerdrivingschools.com">contact@pioneerdrivingschools.com</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="index.html#home" aria-label="Pioneer Driving School home">
+        <img src="pioneer-logo.png" alt="Pioneer Driving School San Diego logo">
+        <span>Pioneer<br><small>Driving School</small></span>
+      </a>
+      <div class="nav__links">
+        <a href="index.html#about">About</a>
+        <a href="index.html#lessons">Lessons</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="online-driver-ed.html">Online Driver Ed</a>
+        <a href="dmv-test-prep.html">DMV Test Prep</a>
+        <a href="service-areas.html">Service Areas</a>
+        <a aria-current="page" href="enrollment.html">Enroll</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="button button--callback" href="index.html#callback">Free Callback</a>
+        <a class="button button--call" href="tel:+18589105724">Call Now</a>
+      </div>
+    </nav>
+  </header>
+
+
+  <main>
+    <div class="intro">
+      <b>PIONEER DRIVING SCHOOL &nbsp; / &nbsp; SAN DIEGO</b>
+      <h1>New student enrollment</h1>
+      <p>Choose your lessons and tell us when you’re available. We’ll call to confirm your schedule. No payment is due here.</p>
+    </div>
+    <form name="enrollment" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="enrollment">
+      <label hidden>Leave blank<input name="bot-field" autocomplete="off"></label>
+      <fieldset>
+        <legend>01 &nbsp; Choose your package</legend>
+        <label class="choice"><input type="radio" name="package" id="six" value="3 lessons · 6 hours $475" required>3 lessons · 6 hours<strong>$475</strong></label>
+        <label class="choice"><input type="radio" name="package" id="two" value="1 lesson · 2 hours $165" required>1 lesson · 2 hours<strong>$165</strong></label>
+        <label class="choice"><input type="radio" name="package" id="test" value="Test practice + exam vehicle $270" required>Test practice + exam vehicle<strong>$270</strong></label>
+        <label class="choice"><input type="radio" name="package" id="ten" value="5 lessons · 10 hours $795" required>5 lessons · 10 hours<strong>$795</strong></label>
+      </fieldset>
+      <fieldset>
+        <legend>02 &nbsp; Student details</legend>
+        <div class="fields">
+          <label>Full name<input name="name" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label>Permit or license<select name="status" required>
+            <option value="">Select status</option><option>Learning permit</option><option>Driver’s license</option><option>Neither yet</option>
+          </select></label>
+          <label>Student age group<select name="age_group" required>
+            <option value="">Select age group</option><option>18 or older</option><option>Under 18</option>
+          </select></label>
+        </div>
+        <div id="guardian">
+          <p>For students under 18, a parent or guardian must complete this section.</p>
+          <div class="fields">
+            <label>Guardian name<input name="guardian_name"></label>
+            <label>Guardian phone<input type="tel" name="guardian_phone"></label>
+          </div>
+          <label class="choice"><input type="checkbox" name="guardian_consent" value="Yes">I am the parent or guardian and agree to this enrollment request.</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>03 &nbsp; Plan your lessons</legend>
+        <div class="fields">
+          <label>Pickup city<input name="city" autocomplete="address-level2" required></label>
+          <label>Preferred days and times<input name="availability" placeholder="Weekdays after 4 pm" required></label>
+        </div>
+        <p>This request doesn’t reserve a lesson. Already enrolled? Call <a href="tel:+18589105724">(858) 910-5724</a> to schedule.</p>
+        <button class="button button--callback" type="submit">Request enrollment</button>
+      </fieldset>
+    </form>
+  </main>
+  <script>
+    const form = document.forms.enrollment;
+    const selected = new URLSearchParams(location.search).get("package");
+    for (const option of form.elements.package) option.checked = option.id === selected;
+    const guardian = document.getElementById("guardian");
+    function updateGuardian() {
+      guardian.hidden = form.elements.age_group.value !== "Under 18";
+      for (const field of guardian.querySelectorAll("input")) {
+        field.disabled = guardian.hidden;
+        field.required = !guardian.hidden;
+      }
+    }
+    form.elements.age_group.addEventListener("change", updateGuardian);
+    window.addEventListener("pageshow", updateGuardian);
+    updateGuardian();
+  </script>
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>&copy; 2026 Pioneer Driving School San Diego. All rights reserved.</span>
+      <span>16868 Via Del Campo Ct Suite 100, San Diego, CA 92127</span>
+      <span><a href="tel:+18589105724">(858) 910-5724</a> | <a href="mailto:contact@pioneerdrivingschools.com">contact@pioneerdrivingschools.com</a></span>
+    </div>
+  </footer>
+  <div class="mobile-sticky-cta" aria-label="Quick contact options">
+    <a class="button button--call" href="tel:+18589105724">Call Now</a>
+    <a class="button button--callback" href="index.html#callback">Free Callback</a>
+  </div>
+  <script>
+    const siteHeader = document.querySelector(".site-header");
+    const updateHeaderState = () => {
+      siteHeader.classList.toggle("is-collapsed", window.scrollY > 64);
+    };
+
+    updateHeaderState();
+    window.addEventListener("scroll", updateHeaderState, { passive: true });
+  </script>
+</body>
+</html>
