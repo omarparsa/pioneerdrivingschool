@@ -478,7 +478,9 @@
         font-size: .78rem;
       }
     }
-    .nav__links { flex-wrap: wrap; }
+  </style>
+  <link rel="stylesheet" href="navigation.css">
+  <style>
 
     main { background:var(--soft); padding-bottom:48px }
     .intro { color:white; padding:54px max(6%, (100% - 780px)/2) 80px; background:linear-gradient(90deg,#103f4afa,#103f4acc),url(permit-students.jpg) center 42%/cover }
@@ -521,10 +523,11 @@
         <a href="online-driver-ed.html">Online Driver Ed</a>
         <a href="dmv-test-prep.html">DMV Test Prep</a>
         <a href="service-areas.html">Service Areas</a>
-        <a aria-current="page" href="enrollment.html">Enroll</a>
         <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a class="button enroll" aria-current="page" href="enrollment.html">Enroll</a>
         <a class="button button--callback" href="index.html#callback">Free Callback</a>
-        <a class="button button--call" href="tel:+18589105724">Call Now</a>
       </div>
     </nav>
   </header>
