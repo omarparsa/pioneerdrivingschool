@@ -499,6 +499,11 @@
     .choice input { accent-color:var(--pine); flex:none; width:18px; height:18px }
     .choice:has(:checked) { background:var(--soft); border-color:var(--pine) }
     form a { text-decoration:underline }
+    .fields input, select { min-width:0; display:block }
+    textarea { width:100%; padding:12px; border:1px solid #9cbcc5; border-radius:10px; font:inherit }
+    form h2 { font-size:18px; margin:22px 0 4px; line-height:1.4 }
+    form p { margin:8px 0 16px; overflow-wrap:anywhere }
+    fieldset { scroll-margin-top:180px }
     form button { width:100%; cursor:pointer }
   </style>
 </head>
@@ -552,52 +557,96 @@
       <fieldset>
         <legend>02 &nbsp; Student details</legend>
         <div class="fields">
-          <label>Full name<input name="name" autocomplete="name" required></label>
+          <label>Student’s full legal name<input name="name" autocomplete="name" required></label>
           <label>Email<input name="email" type="email" autocomplete="email" required></label>
           <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
-          <label>Permit or license<select name="status" required>
-            <option value="">Select status</option><option>Learning permit</option><option>Driver’s license</option><option>Neither yet</option>
-          </select></label>
-          <label>Student age group<select name="age_group" required>
-            <option value="">Select age group</option><option>18 or older</option><option>Under 18</option>
-          </select></label>
+          <label>Date of birth<input id="dob" type="date" required></label>
         </div>
-        <div id="guardian">
+        <p>Students under 18 need a parent or legal guardian to complete and sign this form with them.</p>
+        <p>We store birth dates, DMV details, support needs, emergency contacts and signatures separately from scheduling emails. For help with your record, call (858) 910-5724.</p>
+      </fieldset>
+      <fieldset>
+        <legend>03 &nbsp; DMV permit or license</legend>
+        <div class="fields">
+          <label>Document type<select id="documentType" required>
+            <option value="">Select one</option><option>Instruction permit</option><option>Driver’s license</option>
+          </select></label>
+          <label>Permit or license number<input id="documentNumber" maxlength="24" autocomplete="off" required></label>
+          <label>Issue date<input id="issued" type="date" required></label>
+          <label>Expiration date<input id="expires" type="date" required></label>
+        </div>
+        <p>Still waiting for a permit? <a href="index.html#callback">Request a free callback</a> to discuss next steps.</p>
+      </fieldset>
+      <fieldset id="guardian" hidden disabled>
+        <legend>Parent or legal guardian</legend>
+        <div>
           <p>For students under 18, a parent or guardian must complete this section.</p>
           <div class="fields">
-            <label>Guardian name<input name="guardian_name"></label>
-            <label>Guardian phone<input type="tel" name="guardian_phone"></label>
+            <label>Guardian name<input id="guardianName" required></label>
+            <label>Guardian phone<input type="tel" id="guardianPhone" required></label>
           </div>
-          <label class="choice"><input type="checkbox" name="guardian_consent" value="Yes">I am the parent or guardian and agree to this enrollment request.</label>
+          <label class="choice"><input type="checkbox" id="consent" required value="Yes">I have authority to enroll this student, accept the terms below and authorize driving instruction. I will confirm pickup and drop-off arrangements with Pioneer.</label>
         </div>
       </fieldset>
       <fieldset>
-        <legend>03 &nbsp; Plan your lessons</legend>
+        <legend>05 &nbsp; Driving safety and support</legend>
+        <p>Could a driving restriction, health limitation or medication affect safe driving? Tell us if you need an accommodation. We can discuss arrangements before scheduling.</p>
+        <div class="fields">
+          <label>Support needed<select required id="support"><option value="">Select one</option><option>None at this time</option><option>Please contact me before scheduling</option><option>I’d like a private conversation</option></select></label>
+        </div>
+        <label>Driving assistance needed (optional)<textarea id="notes" maxlength="600" rows="3" placeholder="Only describe what would help during lessons. Omit diagnoses and medical records."></textarea></label>
+        <label class="choice"><input type="checkbox" id="safety" required>I’ve answered accurately and will tell Pioneer before a lesson if my ability to drive safely or my support needs change.</label>
+      </fieldset>
+      <fieldset>
+        <legend>06 &nbsp; Emergency contact</legend>
+        <div class="fields">
+          <label>Full name<input id="emergencyName" required></label>
+          <label>Relationship to student<input id="relationship" required></label>
+          <label>Phone<input type="tel" id="emergencyPhone" required></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>07 &nbsp; Plan your lessons</legend>
         <div class="fields">
           <label>Pickup city<input name="city" autocomplete="address-level2" required></label>
           <label>Preferred days and times<input name="availability" placeholder="Weekdays after 4 pm" required></label>
         </div>
         <p>This request doesn’t reserve a lesson. Already enrolled? Call <a href="tel:+18589105724">(858) 910-5724</a> to schedule.</p>
-        <button class="button button--callback" type="submit">Request enrollment</button>
+      </fieldset>
+      <fieldset>
+        <legend>08 &nbsp; Review and sign</legend>
+        <article id="terms">
+          <h2>Pioneer Driving School · Enrollment terms</h2>
+          <p>Enrollment is free. We confirm the service, price, time and pickup with you first. Payment is due in full at pickup before instruction. Later promotions do not change your agreed price.</p>
+          <h2>Changes and cancellations</h2>
+          <p>Call <a href="tel:+18589105724">(858) 910-5724</a> or email <a href="mailto:contact@pioneerdrivingschools.com">contact@pioneerdrivingschools.com</a>. We count notice from receipt, including outside business hours.</p>
+          <p><strong>Give at least 24 hours’ notice</strong> to change or cancel a confirmed appointment for free. Shorter notice or a missed appointment costs <strong>$50</strong>. We may waive this fee for emergencies. For lessons, you keep the hours and pay the fee before your next lesson.</p>
+          <p>If you arrive late, the lesson may still end on schedule at full price. Only time spent training counts toward instruction hours. We may treat a delay of 15 minutes as a missed lesson, measured from the later of pickup time or instructor arrival.</p>
+          <h2>Lesson packages and refunds</h2>
+          <p>Packages belong to one student. Aim to finish within 12 months of payment. Ask for an extension if needed. Unused hours do not expire automatically at 12 months.</p>
+          <p>You can cancel unused instruction. We calculate your refund by dividing the original package price by its total hours and multiplying by unused hours, less outstanding disclosed cancellation fees. Completed lessons keep the package rate. We issue approved refunds within 14 calendar days, normally to your original payment method.</p>
+          <p>If our instructor runs late, you still receive the full lesson. If Pioneer cancels, we reschedule at no cost. If we cannot arrange a suitable alternative, you can request a refund for unused instruction.</p>
+          <h2>DMV test practice and vehicle · $270</h2>
+          <p>The fixed price covers practice and vehicle use for the test. Finishing early does not reduce the price. Bring your original documents. DMV decides eligibility and results.</p>
+          <p>With 24 hours’ notice, choose a refund or free rescheduling. For a late cancellation or missed pickup, only the $50 fee applies. We refund or credit the balance. Missing documents discovered before departure follow these same rules.</p>
+          <p>If DMV cancels before we leave for pickup or Pioneer cannot provide the service, choose a full refund or free rescheduling. After we provide transportation and assistance at DMV, the full fee is due if DMV cancels for reasons outside our control or you lack documents or eligibility. Return transportation is included. This charge does not apply if Pioneer caused the issue. All terms preserve applicable refund rights.</p>
+          <h2>Safe instruction</h2>
+          <p>Driving involves risks of collisions, injury and damage. Wear your seat belt, follow traffic rules and instructor directions, and report safety concerns promptly. Instructors may intervene or pause a lesson for safety. Contact Pioneer directly about conduct or service concerns.</p>
+        </article>
+        <label class="choice"><input type="checkbox" id="agreement" required>I accept Pioneer’s enrollment, cancellation and refund terms. I understand this request does not book a lesson or require payment today.</label>
+        <p>Type each signer’s full legal name to sign electronically. We save the signatures with these terms and the submission time.</p>
+        <div class="fields">
+          <label>Student signature<input id="signature" required autocomplete="off"></label>
+          <label hidden id="guardianSigner">Guardian signature<input id="guardianSignature" disabled required autocomplete="off"></label>
+        </div>
+        <input type="hidden" name="reference">
+        <p role="status" id="result"></p>
+        <button class="button button--callback" disabled type="submit">Request enrollment</button>
+        <noscript>Please enable JavaScript or call (858) 910-5724 to enroll.</noscript>
       </fieldset>
     </form>
   </main>
-  <script>
-    const form = document.forms.enrollment;
-    const selected = new URLSearchParams(location.search).get("package");
-    for (const option of form.elements.package) option.checked = option.id === selected;
-    const guardian = document.getElementById("guardian");
-    function updateGuardian() {
-      guardian.hidden = form.elements.age_group.value !== "Under 18";
-      for (const field of guardian.querySelectorAll("input")) {
-        field.disabled = guardian.hidden;
-        field.required = !guardian.hidden;
-      }
-    }
-    form.elements.age_group.addEventListener("change", updateGuardian);
-    window.addEventListener("pageshow", updateGuardian);
-    updateGuardian();
-  </script>
+  <script src="enrollment.js"></script>
   <footer class="footer">
     <div class="footer__inner">
       <span>&copy; 2026 Pioneer Driving School San Diego. All rights reserved.</span>
